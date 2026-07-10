@@ -12,6 +12,10 @@ type AdminShellProps = {
   profile: Profile
 }
 
+function isNewAccountsManager(name: string) {
+  return name.trim().toLowerCase().includes('new accounts')
+}
+
 function AdminShell({ profile }: AdminShellProps) {
   const { managers, loading } = useManagers()
   const attentionByManager = useManagerAttention()
@@ -20,8 +24,14 @@ function AdminShell({ profile }: AdminShellProps) {
   const [searchQuery, setSearchQuery] = useState('')
 
   useEffect(() => {
-    if (!activeManagerId && managers.length > 0) {
-      setActiveManagerId(managers[0].id)
+    if (managers.length === 0) {
+      return
+    }
+
+    const preferredManager = managers.find((manager) => isNewAccountsManager(manager.name)) ?? managers[0]
+
+    if (!activeManagerId || !managers.some((manager) => manager.id === activeManagerId)) {
+      setActiveManagerId(preferredManager.id)
     }
   }, [managers, activeManagerId])
 
@@ -51,12 +61,20 @@ function AdminShell({ profile }: AdminShellProps) {
             {loading && <p className="muted">Loading managers…</p>}
             {managers.map((manager) => {
               const attention = attentionByManager.get(manager.id) ?? 0
+              const canSelectManager = isNewAccountsManager(manager.name)
+              const isActive = activeManagerId === manager.id
+
               return (
                 <button
                   key={manager.id}
                   type="button"
-                  className={`nav-link ${activeManagerId === manager.id ? 'active' : ''}`}
-                  onClick={() => setActiveManagerId(manager.id)}
+                  className={`nav-link ${isActive ? 'active' : ''} ${canSelectManager ? '' : 'disabled'}`}
+                  onClick={() => {
+                    if (canSelectManager) {
+                      setActiveManagerId(manager.id)
+                    }
+                  }}
+                  disabled={!canSelectManager}
                 >
                   <span className="manager-chip">{managerBadge(manager.name)}</span>
                   <span className="nav-link-label">{manager.name}</span>
