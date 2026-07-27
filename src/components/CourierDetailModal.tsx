@@ -173,10 +173,10 @@ function CourierDetailModal({ courier, readOnly = false, onClose, onSave, onDele
         courier.managerId,
         referrerName.trim()
           ? {
-              referrerName,
-              referrerPhone,
-              bonusAmount: bonusAmount.trim() === '' ? null : Number(bonusAmount),
-            }
+            referrerName,
+            referrerPhone,
+            bonusAmount: bonusAmount.trim() === '' ? null : Number(bonusAmount),
+          }
           : null,
       )
 
@@ -215,7 +215,7 @@ function CourierDetailModal({ courier, readOnly = false, onClose, onSave, onDele
             <TextField id="edit-iban" label="IBAN" value={iban} onChange={setIban} placeholder="RO.." />
             <TextField
               id="edit-commission"
-              label="Fleet commission (%)"
+              label="Sub fleet Abu ElKawamel & Abu Rayen (2)"
               type="text"
               value={commissionPercent}
               onChange={setCommissionPercent}
@@ -325,7 +325,7 @@ function CourierDetailModal({ courier, readOnly = false, onClose, onSave, onDele
               <dd>{courier.iban ?? '—'}</dd>
             </div>
             <div>
-              <dt className="field-helper">Fleet commission</dt>
+              <dt className="field-helper">Sub fleet Abu ElKawamel & Abu Rayen (2)</dt>
               <dd>{courier.commissionRate !== undefined ? `${formatCommission(courier.commissionRate)}%` : '—'}</dd>
             </div>
             <div>

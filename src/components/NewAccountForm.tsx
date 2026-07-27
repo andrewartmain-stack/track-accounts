@@ -137,7 +137,7 @@ function NewAccountForm({ existingCouriers, onSubmit, onCancel }: NewAccountForm
         <TextField id="iban" label="IBAN" value={iban} onChange={setIban} placeholder="RO.." />
         <TextField
           id="commission"
-          label="Fleet commission (%)"
+          label="Sub fleet Abu ElKawamel & Abu Rayen (2)"
           value={commissionPercent}
           onChange={setCommissionPercent}
           placeholder="e.g. 8"

@@ -39,7 +39,8 @@ function ImportRosterModal({ managerId, managerName, onClose, onImported }: Impo
       if (sheets.length === 0) throw new Error('The workbook has no sheets.')
 
       const chosen = sheets.find((sheet) => sheet.sheet.trim().toLowerCase() === 'polished') ?? sheets[0]
-      const [headerRow, ...dataRows] = chosen.data
+      const [headerRow, ...dataRows] = chosen.data ?? []
+      if (!headerRow) throw new Error(`Sheet "${chosen.sheet}" is empty.`)
       if (!headerRow) throw new Error(`Sheet "${chosen.sheet}" is empty.`)
 
       const parsed = flagDuplicateAccountIds(mapSheetRows(headerRow, dataRows))
